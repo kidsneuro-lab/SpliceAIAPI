@@ -4,3 +4,4 @@ tests/data
 .devcontainer
 .github
 hg_ref/*
+.venv

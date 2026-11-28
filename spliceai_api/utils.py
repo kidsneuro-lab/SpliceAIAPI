@@ -9,7 +9,6 @@ from spliceai_api import ENSEMBL_TIMEOUT
 from pyfaidx import Fasta
 import requests
 from keras.models import load_model
-from pkg_resources import resource_filename
 from spliceai.utils import one_hot_encode, normalise_chrom
 import numpy as np
 import pandas as pd
@@ -30,9 +29,9 @@ class Annotator:
     def __init__(self, ref_fasta, annotations):
 
         if annotations == 'grch37':
-            annotations = resource_filename(__name__, 'annotations/grch37.txt')
+            annotations = str(files('spliceai_api') / 'annotations' / 'grch37.txt')
         elif annotations == 'grch38':
-            annotations = resource_filename(__name__, 'annotations/grch38.txt')
+            annotations = str(files('spliceai_api') / 'annotations' / 'grch38.txt')
 
         try:
             df = pd.read_csv(annotations, sep='\t', dtype={'CHROM': object})

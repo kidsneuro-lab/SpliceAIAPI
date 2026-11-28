@@ -2,6 +2,8 @@
 
 API to obtain SpliceAI scores for a genetic variant or assess scores for a raw sequence.
 
+For local development (uv, tests, dependency management), see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
 ## Using the image
 https://hub.docker.com/r/schnknc/spliceaiapi
 
