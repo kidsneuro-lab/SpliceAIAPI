@@ -63,6 +63,19 @@ caps:
 - `numpy<2.3`: spliceai 1.3.1 uses `np.fromstring` in binary mode, which numpy 2.3 removed.
 - `setuptools<82`: spliceai 1.3.1 imports `pkg_resources`, which setuptools 82 removed.
 
+## Dependabot
+
+`.github/dependabot.yml` checks uv packages, Docker images and GitHub Actions weekly. Minor and
+patch updates are grouped into one PR per ecosystem; major updates arrive as separate PRs. Every
+Dependabot PR runs the same CI as any other PR, including the system tests on amd64 and arm64.
+
+Things Dependabot does not handle on its own:
+
+- The capped packages above are ignored above their caps. Remove the ignore when a cap is lifted.
+- The `python:3.12-slim` base image is bumped by hand, together with `requires-python`.
+- When Dependabot bumps the `ghcr.io/astral-sh/uv` image in the Dockerfile, update the uv version in
+  `.devcontainer/devcontainer.json` and `.github/workflows/test_image.yaml` in the same PR.
+
 ## Devcontainer
 
 `.devcontainer/devcontainer.json` uses the Python 3.12 bookworm image, installs the pinned uv version
