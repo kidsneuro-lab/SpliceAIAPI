@@ -35,6 +35,8 @@ To run the system tests in Docker, as CI does:
 ./run-system-tests.sh
 ```
 
+CI builds the `system-tests` image itself with a build cache and sets `SKIP_BUILD=1` so the script reuses it. CI also smoke tests the `runtime` image (see `.github/workflows/tests.yaml`), which needs `ENSEMBL_TIMEOUT` set because `pytest.ini` doesn't apply there.
+
 ## Run the API locally
 
 ```sh
