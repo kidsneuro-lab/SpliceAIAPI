@@ -78,8 +78,8 @@ updates:
     commit-message:
       prefix: "deps(actions)"
     groups:
-      # Action majors are usually runtime bumps (e.g. Node version) and are
-      # covered by the PR test run, so they ride along with minors and patches.
+      # Group action majors with minors and patches to reduce PR noise.
+      # PR tests do not exercise release-only actions; review their compatibility separately.
       github-actions:
         applies-to: version-updates
         patterns: ["*"]
