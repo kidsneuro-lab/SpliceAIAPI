@@ -2,7 +2,7 @@ import logging
 import os
 
 from keras.models import load_model
-from pkg_resources import resource_filename
+from importlib.resources import files
 
 # Check for ENSEMBL_TIMEOUT environment variable
 ENSEMBL_TIMEOUT = os.getenv("ENSEMBL_TIMEOUT")
@@ -11,4 +11,4 @@ if ENSEMBL_TIMEOUT is None:
 
 logging.info("Loading SpliceAI models during start up")
 paths = ('models/spliceai{}.h5'.format(x) for x in range(1, 6))
-MODELS = [load_model(resource_filename('spliceai', x)) for x in paths]
+MODELS = [load_model(str(files('spliceai') / x)) for x in paths]
