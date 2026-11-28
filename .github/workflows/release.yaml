@@ -1,0 +1,158 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+# Queue overlapping merges rather than racing for version numbers
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  REPOSITORY: spliceaiapi
+
+jobs:
+  # 1) Compute the next version without pushing a tag. The tag is only created by the
+  #    release job, so a failed run leaves no orphan tag behind.
+  version:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag_version.outputs.new_tag }}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute version number
+        id: tag_version
+        uses: anothrNick/github-tag-action@1.70.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BUMP: patch
+          DRY_RUN: true
+
+      - name: Output version number
+        run: echo "Next version is ${{ steps.tag_version.outputs.new_tag }}"
+
+  # 2) Lock check, system tests and runtime smoke test on both architectures
+  tests:
+    uses: ./.github/workflows/tests.yaml
+
+  # 3) Build each architecture natively and push it by digest only (no tags yet)
+  build-push:
+    needs: [version, tests]
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+
+    name: build-push (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    environment:
+      name: dev
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push by digest
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/${{ matrix.arch }}
+          target: runtime
+          cache-from: type=gha,scope=runtime-${{ matrix.arch }}
+          outputs: type=image,name=${{ vars.DOCKERHUB_USERNAME }}/${{ env.REPOSITORY }},push-by-digest=true,name-canonical=true,push=true
+
+      - name: Export digest
+        run: |
+          mkdir -p "${{ runner.temp }}/digests"
+          digest="${{ steps.build.outputs.digest }}"
+          touch "${{ runner.temp }}/digests/${digest#sha256:}"
+
+      - name: Upload digest
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.arch }}
+          path: ${{ runner.temp }}/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  # 4) Combine the per-architecture digests into one multi-arch manifest and tag it
+  merge:
+    needs: [version, build-push]
+    runs-on: ubuntu-latest
+    environment:
+      name: dev
+
+    steps:
+      - name: Download digests
+        uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/digests
+          pattern: digest-*
+          merge-multiple: true
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Create and push multi-arch manifest
+        working-directory: ${{ runner.temp }}/digests
+        env:
+          IMAGE: ${{ vars.DOCKERHUB_USERNAME }}/${{ env.REPOSITORY }}
+          TAG_SEMVER: ${{ needs.version.outputs.tag }}
+        run: |
+          set --
+          for digest in *; do
+            set -- "$@" "$IMAGE@sha256:$digest"
+          done
+          docker buildx imagetools create \
+            -t "$IMAGE:latest" \
+            -t "$IMAGE:$TAG_SEMVER" \
+            -t "$IMAGE:$GITHUB_SHA" \
+            "$@"
+
+      - name: Inspect image
+        run: docker buildx imagetools inspect "${{ vars.DOCKERHUB_USERNAME }}/${{ env.REPOSITORY }}:${{ needs.version.outputs.tag }}"
+
+  # 5) Only now create the git tag and GitHub release
+  release:
+    needs: [version, merge]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create tag and GitHub release
+        uses: ncipollo/release-action@v1
+        with:
+          tag: ${{ needs.version.outputs.tag }}
+          commit: ${{ github.sha }}
+          generateReleaseNotes: true
