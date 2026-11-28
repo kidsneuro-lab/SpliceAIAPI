@@ -6,7 +6,8 @@ on:
     branches:
       - main
 
-# Queue overlapping merges rather than racing for version numbers
+# Serialise releases so runs never race for a version number. GitHub keeps only one
+# pending run per group, so quick successive merges collapse into the latest one.
 concurrency:
   group: release
   cancel-in-progress: false
@@ -15,7 +16,7 @@ permissions:
   contents: read
 
 env:
-  REPOSITORY: spliceaiapi
+  IMAGE: ${{ vars.DOCKERHUB_USERNAME }}/spliceaiapi
 
 jobs:
   # 1) Compute the next version without pushing a tag. The tag is only created by the
@@ -84,7 +85,7 @@ jobs:
           platforms: linux/${{ matrix.arch }}
           target: runtime
           cache-from: type=gha,scope=runtime-${{ matrix.arch }}
-          outputs: type=image,name=${{ vars.DOCKERHUB_USERNAME }}/${{ env.REPOSITORY }},push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
 
       - name: Export digest
         run: |
@@ -127,7 +128,6 @@ jobs:
       - name: Create and push multi-arch manifest
         working-directory: ${{ runner.temp }}/digests
         env:
-          IMAGE: ${{ vars.DOCKERHUB_USERNAME }}/${{ env.REPOSITORY }}
           TAG_SEMVER: ${{ needs.version.outputs.tag }}
         run: |
           set --
@@ -141,7 +141,7 @@ jobs:
             "$@"
 
       - name: Inspect image
-        run: docker buildx imagetools inspect "${{ vars.DOCKERHUB_USERNAME }}/${{ env.REPOSITORY }}:${{ needs.version.outputs.tag }}"
+        run: docker buildx imagetools inspect "$IMAGE:${{ needs.version.outputs.tag }}"
 
   # 5) Only now create the git tag and GitHub release
   release:

@@ -2,7 +2,8 @@ name: Tests
 
 # Reusable test suite shared by pull_request.yaml and release.yaml.
 # Needs no secrets, so it runs unchanged for forks and Dependabot.
-# Job names are kept stable because they are used as required status checks.
+# Keep job names stable: they are required status checks, reported with the caller's
+# job id as a prefix (e.g. "tests / lock-check", "tests / build-and-test (amd64)").
 on:
   workflow_call:
 
@@ -79,7 +80,7 @@ jobs:
       - name: Smoke test runtime image
         run: |
           docker run -d --name smoke -p 5001:5001 \
-            -v "$PWD/tests/data:/hg_ref:ro" \
+            -v "$PWD/tests/data:/hg_ref" \
             -e GRCH37_FASTA=/hg_ref/chr21_grch37.fa.gz \
             -e GRCH38_FASTA=/hg_ref/chr21_grch38.fa.gz \
             -e ENSEMBL_TIMEOUT=120 \
