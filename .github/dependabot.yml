@@ -1,5 +1,17 @@
 # Dependabot PRs target main, so they run test_image.yaml (lock check plus
 # system tests on amd64 and arm64) like any other PR.
+#
+# Noise control:
+# - Every ecosystem runs once a week, Sunday 22:00 Sydney time, so PRs are
+#   waiting on Monday morning.
+# - Each ecosystem rolls all of its updates (including majors) into one PR.
+#   Python majors are the exception: they get their own PR so a breaking major
+#   does not hold back the safe minor and patch bumps.
+# - Security updates are grouped the same way instead of arriving one per CVE.
+# - open-pull-requests-limit caps how many Dependabot PRs can pile up if a
+#   week's PR is left unmerged.
+#
+# Worst case is 4 version-update PRs a week (python x2, docker, actions).
 version: 2
 
 updates:
@@ -7,6 +19,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "sunday"
+      time: "22:00"
+      timezone: "Australia/Sydney"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps(python)"
     ignore:
       # Capped in pyproject.toml because spliceai 1.3.1 breaks on newer versions.
       - dependency-name: "numpy"
@@ -15,25 +33,56 @@ updates:
         versions: [">=82"]
     groups:
       python-minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
         update-types: ["minor", "patch"]
+      python-major:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["major"]
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "sunday"
+      time: "22:00"
+      timezone: "Australia/Sydney"
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "deps(docker)"
     ignore:
       # pyproject.toml requires Python <3.13 and the base image uses a 3.12 tag, so this
       # leaves the python image to be bumped by hand alongside requires-python.
       - dependency-name: "python"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
-      docker-minor-and-patch:
-        update-types: ["minor", "patch"]
+      docker:
+        applies-to: version-updates
+        patterns: ["*"]
+      docker-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "sunday"
+      time: "22:00"
+      timezone: "Australia/Sydney"
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "deps(actions)"
     groups:
-      actions-minor-and-patch:
-        update-types: ["minor", "patch"]
+      # Action majors are usually runtime bumps (e.g. Node version) and are
+      # covered by the PR test run, so they ride along with minors and patches.
+      github-actions:
+        applies-to: version-updates
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
