@@ -1,5 +1,5 @@
 # Pinned uv binary, in its own stage so Dependabot can see and bump it
-FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 
 #################################################################################
 # STAGE - BUILD
