@@ -147,7 +147,7 @@ wheels = [
 
 [[package]]
 name = "fastapi"
-version = "0.168.1"
+version = "0.168.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-doc" },
@@ -158,9 +158,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "typing-inspection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/de/dd/09a609d780b34e6d4350036f00422574139c3f242bba8436affae96d3f87/fastapi-0.168.1.tar.gz", hash = "sha256:d1fb01eb0cd91bb28f9363dd7b5f836e51d38df9d03361fe936d968354cb3d28", size = 567140, upload-time = "2026-12-14T18:08:47.448Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/22/6c/d99381b3fdd5762e1bde4242d4a1e104be4c5914f0f1d2acd841febc50ab/fastapi-0.168.4.tar.gz", hash = "sha256:20f79c987662b83fffef28c71b4893335f5019638e05ab99d9da7c836bed107a", size = 569264, upload-time = "2026-12-21T14:34:56.817Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f9/3a/6a75da06cb28e7e59588d6b856e5456b08a7cebf0e6009a7283b52e8e04d/fastapi-0.168.1-py3-none-any.whl", hash = "sha256:8d1c9698383b146ec270dbe27d117371d899e0976f703e2b4c404eadc0308e3e", size = 164335, upload-time = "2026-12-14T18:08:46.096Z" },
+    { url = "https://files.pythonhosted.org/packages/39/36/29dcafbb49f78f9aa9b421c2f3594de4490cff8e69edeb464cdf4ce4b2ae/fastapi-0.168.4-py3-none-any.whl", hash = "sha256:93a769d406576581ac037d6f4b6a16f065b6a010f4749175a11a20506cafaf66", size = 165487, upload-time = "2026-12-21T14:34:55.367Z" },
 ]
 
 [[package]]
@@ -580,15 +580,15 @@ wheels = [
 
 [[package]]
 name = "pytest-env"
-version = "1.11.1"
+version = "1.11.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pytest" },
     { name = "python-dotenv" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1a/84/70f2a1e004b5f3bb47ed3fc1185659b6c3dd515f6c81fdec54a2c134e353/pytest_env-1.11.1.tar.gz", hash = "sha256:265186129e8dca177d4a0a61807431f8f838316058912dad84fa1bdc60e8bebb", size = 70313, upload-time = "2026-12-14T23:54:56.018Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/48/67/83bd973b34e3516c7aad02c6985a6509eac271e1a941033b55b3795458cd/pytest_env-1.11.2.tar.gz", hash = "sha256:c5f77ab5512351059ab8d49e163e13207ca31bb36355a07ae590cc813fdbe0ba", size = 70623, upload-time = "2026-12-17T23:55:00.501Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/2f/17222b6197b76f300a7f52ab86f305244671a0d141e966a8fe8441671f76/pytest_env-1.11.1-py3-none-any.whl", hash = "sha256:398e505db53d938ece71b5662b6b8bc561d2b30aec767e0750c82c80c353144b", size = 67961, upload-time = "2026-12-14T23:54:54.621Z" },
+    { url = "https://files.pythonhosted.org/packages/e0/96/c9273932462e20cfe58546083dfc90a3feb9f620b612cd16240f448ac15c/pytest_env-1.11.2-py3-none-any.whl", hash = "sha256:5f39891c1778f3e422df1585c93a6e7e7efed87007afa4a01b32e0a3b7c64bd5", size = 67983, upload-time = "2026-12-17T23:54:59.395Z" },
 ]
 
 [[package]]
@@ -758,7 +758,7 @@ wheels = [
 
 [[package]]
 name = "tensorflow"
-version = "2.22.0"
+version = "2.22.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "absl-py" },
@@ -782,10 +782,10 @@ dependencies = [
     { name = "wrapt" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f5/1d/b3cef050280a243aa757fe8aba4c1c45ca02aa58b4cffecc4d62b2a1bdc5/tensorflow-2.22.0-cp312-cp312-macosx_12_0_arm64.whl", hash = "sha256:ab6d7f097da34647b41abdcb4ae4cdf95ae02d440e74fb8749504606b885f848", size = 245389688, upload-time = "2026-11-30T17:42:38.373Z" },
-    { url = "https://files.pythonhosted.org/packages/c9/3c/619b93264c175e4fd19f5194214fd3f4e53f23b9def04642403c9e3fd872/tensorflow-2.22.0-cp312-cp312-manylinux_2_27_aarch64.whl", hash = "sha256:9a86a175f3dc1cff8f550a861fe40fae4eb2c161cc300e7afb236433bc838e48", size = 304275681, upload-time = "2026-11-30T17:42:46.743Z" },
-    { url = "https://files.pythonhosted.org/packages/ed/33/91faf2371dd2fbf75118d97a2d10d428870b7855d8fb25ffa02986c292e7/tensorflow-2.22.0-cp312-cp312-manylinux_2_27_x86_64.whl", hash = "sha256:f27fe0cc44131c88943ab59a1b3f9339c0be7c9b83b8540b547387c8900c7dae", size = 635427685, upload-time = "2026-11-30T17:43:03.469Z" },
-    { url = "https://files.pythonhosted.org/packages/de/f6/17c141ab1bbdfb62c81badbc8bfc5917761a6df19ba895f7f066ecba716a/tensorflow-2.22.0-cp312-cp312-win_amd64.whl", hash = "sha256:80ac2e5d46afc33169f28a8a3529aff95e013ca6d122cd4b340c41a643ba3906", size = 375016412, upload-time = "2026-11-30T17:43:18.681Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/62/cef27502225e73f0ab47feceac08ba31b09837eb2bc6457002f879919e0a/tensorflow-2.22.1-cp312-cp312-macosx_12_0_arm64.whl", hash = "sha256:2c8acdcb2b4fbbd143c61ad3e47dcd23c534514bf0d45c3b12c6794a73e3d755", size = 245381844, upload-time = "2026-12-22T04:46:07.89Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/40/8495a08cbede2ed5641aac836cb821046828b44194fd4a109d03b6a97521/tensorflow-2.22.1-cp312-cp312-manylinux_2_27_aarch64.whl", hash = "sha256:18f3f758b86cf4afb8eb361b62f6635de62b1af6308f988cbb0d1757c42b70e8", size = 304276239, upload-time = "2026-12-22T04:46:15.805Z" },
+    { url = "https://files.pythonhosted.org/packages/92/bf/ccffb14968f6cbc0226e91d3324f522666e735c578bd206fa411b9f8dc46/tensorflow-2.22.1-cp312-cp312-manylinux_2_27_x86_64.whl", hash = "sha256:b4798cd26a93f4a13a9b2b5c6559b42fde3ec7b60c60a13d6e523e78d93756fd", size = 635426755, upload-time = "2026-12-22T04:46:30.922Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/b9/3648f9d406d95f3862055b8b6b7f9f840d5c65dd689867c327a36a30d402/tensorflow-2.22.1-cp312-cp312-win_amd64.whl", hash = "sha256:3d316febad66c07f7745c335cf42052b8d2507fdc55be47ba04ba487b691fa14", size = 375015837, upload-time = "2026-12-22T04:46:45.036Z" },
 ]
 
 [[package]]
